@@ -1,4 +1,5 @@
 import discord
+import random
 from discord.ext import commands
 
 intents = discord.Intents.default()
@@ -18,6 +19,11 @@ async def on_message_edit(before, after):
     await kanal.send("Przed edycja:" + before_content)
 
 @bot.command()
+async def eightball(ctx):
+    await ctx.send(random.choice(['tak', 'nie', 'moze']))
+
+
+@bot.command()
 async def hello(ctx):
     await ctx.send(f'Cześć, jestem bot{bot.user}!')
 
@@ -25,4 +31,12 @@ async def hello(ctx):
 async def heh(ctx, count_heh = 5):
     await ctx.send("he" * count_heh)
 
-bot.run("NotForDogSasuage")
+@bot.command()
+async def flip(ctx):
+    await ctx.send(random.choice(["heads", "tails"]))
+
+@bot.command()
+async def dice(ctx):
+    await ctx.send(random.choice(['1', '2', '3', '4', '5', '6']))
+
+bot.run("NotForDogSausage")
