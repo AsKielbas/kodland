@@ -1,14 +1,28 @@
-meme_dict = {
-            "CRINGE": "Coś wyjątkowo dziwnego lub zawstydzającego",
-            "LOL": "Częsta reakcja na coś zabawnego",
-            "BRO": "Potoczne, nieformalne określenie kolegi, bliskiego znajomego lub przyjaciela",
-            "CREEPY": "straszny, złowieszczy",
-            "AGGRO":  "stać się agresywnym/zły",
-            }
+import discord
+from discord.ext import commands
 
-for i in range(5):
-    word = input("Wpisz słowo, którego nie rozumiesz (używaj wielkich liter!): ").upper()
-    if word in meme_dict.keys():
-        print(meme_dict[word])
-    else:
-        print("Nie odnaleziono takiego słowa")
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'Zalogowaliśmy się jako {bot.user}')
+
+@bot.event
+async def on_message_edit(before, after):
+    before_content = before.content
+    kanal = before.channel
+    await kanal.send("Wiadomosc zostala zedytowania")
+    await kanal.send("Przed edycja:" + before_content)
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'Cześć, jestem bot{bot.user}!')
+
+@bot.command()
+async def heh(ctx, count_heh = 5):
+    await ctx.send("he" * count_heh)
+
+bot.run("NotForDogSasuage")
