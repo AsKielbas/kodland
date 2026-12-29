@@ -1,0 +1,17 @@
+body {
+    font-family: Arial,  sans-serif; /* Rodzina czcionek */
+    font-size: 11px; /* Rozmiar głównej czcionki w <p></p> tag  */
+    background-color: #f0f0f0; /* Kolor tła strony internetowej */
+    color: #333333; /* Kolor tła strony internetowej*/ 
+}
+h2, h4, h6 {
+    color: #039903; /* Kolor nagłówka */
+    font-size: 24px; /* Rozmiar czcionki nagłówka */
+    font-family: Georgia, serif; /* Rodzina czcionek używana w nagłówku */
+}
+
+h1, h3, h5 {
+    color:rgb(17, 99, 0);
+    font-size: 24px;
+    font-family: Georgia, 'Times New Roman', Times, serif
+}
